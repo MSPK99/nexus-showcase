@@ -1,0 +1,169 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#06060b"/><stop offset="55%" stop-color="#0c0c14"/><stop offset="100%" stop-color="#06060b"/>
+    </linearGradient>
+    <radialGradient id="orb1" cx="16%" cy="12%" r="62%">
+      <stop offset="0%" stop-color="#8b5cf6" stop-opacity="0.18"/><stop offset="100%" stop-color="#8b5cf6" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="orb2" cx="86%" cy="86%" r="70%">
+      <stop offset="0%" stop-color="#06d6a0" stop-opacity="0.14"/><stop offset="100%" stop-color="#06d6a0" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="12" stdDeviation="16" flood-color="#000" flood-opacity="0.5"/>
+    </filter>
+    <linearGradient id="stripA" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#8b5cf6"/><stop offset="100%" stop-color="#a78bfa"/></linearGradient>
+    <linearGradient id="stripB" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#06d6a0"/><stop offset="100%" stop-color="#38bdf8"/></linearGradient>
+    <linearGradient id="stripC" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#38bdf8"/><stop offset="100%" stop-color="#06d6a0"/></linearGradient>
+    <linearGradient id="stripD" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#fb7185"/><stop offset="100%" stop-color="#fbbf24"/></linearGradient>
+    <linearGradient id="stripE" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#a78bfa"/><stop offset="100%" stop-color="#38bdf8"/></linearGradient>
+    <style>
+      .title { font: 900 42px ui-sans-serif, system-ui, sans-serif; fill: #f8f8f8; }
+      .sub { font: 500 20px ui-sans-serif, system-ui, sans-serif; fill: #a8a8bf; }
+      .h { font: 800 22px ui-sans-serif, system-ui, sans-serif; fill: #ffffff; }
+      .t { font: 500 16px ui-sans-serif, system-ui, sans-serif; fill: #d1d1e0; }
+      .small { font: 500 14px ui-sans-serif, system-ui, sans-serif; fill: #8a8a9f; font-style: italic; }
+      .code { font: 500 15px ui-monospace, "Fira Code", monospace; fill: #06d6a0; }
+      .route { font: 500 14px ui-monospace, "Fira Code", monospace; fill: #a78bfa; }
+      .card { fill: rgba(16,16,26,0.85); stroke: rgba(255,255,255,0.08); stroke-width: 1.5; }
+      .inner { fill: rgba(255,255,255,0.04); stroke: rgba(255,255,255,0.06); stroke-width: 1; }
+      .chip { fill: rgba(0,0,0,0.3); stroke: rgba(255,255,255,0.05); stroke-width: 1; }
+    </style>
+  </defs>
+  <rect width="1920" height="1080" fill="url(#bg)"/>
+  <rect width="1920" height="1080" fill="url(#orb1)"/>
+  <rect width="1920" height="1080" fill="url(#orb2)"/>
+
+  <!-- Header -->
+  <g filter="url(#shadow)">
+    <rect x="40" y="40" width="1840" height="110" rx="24" class="card"/>
+    <rect x="40" y="40" width="1840" height="8" rx="24" fill="url(#stripC)"/>
+    <text class="title" x="80" y="92">NEXUS — Final Product Flow</text>
+    <text class="sub" x="80" y="125">Session-scoped knowledge + voice/text → streaming pipeline → cited answer → export</text>
+  </g>
+
+  <!-- 5 Columns -->
+  <!-- Sessions -->
+  <g filter="url(#shadow)">
+    <rect x="40" y="180" width="348" height="430" rx="24" class="card"/>
+    <rect x="40" y="180" width="348" height="8" rx="24" fill="url(#stripA)"/>
+    <text class="h" x="70" y="230">⚡ Sessions</text>
+    <rect x="64" y="250" width="300" height="230" rx="16" class="inner"/>
+    <text class="t" x="84" y="285">✨ New Chat → <tspan class="code">new sid</tspan></text>
+    <text class="t" x="84" y="318">💬 List → <tspan class="route">GET /sessions</tspan></text>
+    <text class="t" x="84" y="351">🔁 Switch → <tspan class="route">GET /.../messages</tspan></text>
+    <text class="t" x="84" y="384">✏️ Rename → <tspan class="route">PATCH /sessions/{id}</tspan></text>
+    <text class="t" x="84" y="417">🗑️ Delete → <tspan class="route">DELETE /sessions/{id}</tspan></text>
+    <text class="small" x="84" y="460">sid stored in sessionStorage</text>
+    <rect x="64" y="500" width="300" height="85" rx="16" class="chip"/>
+    <text class="route" x="84" y="535">Global Shortcuts</text>
+    <text class="code" x="84" y="565">⌘K | ⌘F | ⌘E | ⌘T</text>
+  </g>
+
+  <!-- Knowledge Base -->
+  <g filter="url(#shadow)">
+    <rect x="413" y="180" width="348" height="430" rx="24" class="card"/>
+    <rect x="413" y="180" width="348" height="8" rx="24" fill="url(#stripB)"/>
+    <text class="h" x="443" y="230">📚 Knowledge Base</text>
+    <rect x="437" y="250" width="300" height="230" rx="16" class="inner"/>
+    <text class="t" x="457" y="285">📄 Upload → <tspan class="route">POST /ingest/file</tspan></text>
+    <text class="t" x="457" y="318">🌐 URL/YT → <tspan class="route">POST /ingest/url</tspan></text>
+    <text class="t" x="457" y="351">📎 Sources → <tspan class="route">GET /sources?sid</tspan></text>
+    <text class="t" x="457" y="384">✕ Delete → <tspan class="route">DELETE /sources/{id}</tspan></text>
+    <text class="t" x="457" y="417">📊 5 parsers: pdf, docx, txt, url, yt</text>
+    <text class="small" x="457" y="460">Toast + confetti + refresh on success</text>
+    <rect x="437" y="500" width="300" height="85" rx="16" class="chip"/>
+    <text class="route" x="457" y="535">Session Scoping</text>
+    <text class="code" x="457" y="565">Sources scoped strictly by session_id</text>
+  </g>
+
+  <!-- Ask -->
+  <g filter="url(#shadow)">
+    <rect x="786" y="180" width="348" height="430" rx="24" class="card"/>
+    <rect x="786" y="180" width="348" height="8" rx="24" fill="url(#stripD)"/>
+    <text class="h" x="816" y="230">💬 Ask (Text + Voice)</text>
+    <rect x="810" y="250" width="300" height="230" rx="16" class="inner"/>
+    <text class="t" x="830" y="285">⌨️ Enter sends · ⇧Enter newline</text>
+    <text class="t" x="830" y="318">🎤 MediaRecorder → <tspan class="code">Blob</tspan></text>
+    <text class="t" x="830" y="351">🗣️ STT → <tspan class="route">POST /api/voice/transcribe</tspan></text>
+    <text class="t" x="830" y="384">📝 Transcript populates textarea</text>
+    <text class="t" x="830" y="417">🛡️ Guard: Block empty/too short</text>
+    <text class="small" x="830" y="460">Cycling multilingual placeholder hints</text>
+    <rect x="810" y="500" width="300" height="85" rx="16" class="chip"/>
+    <text class="route" x="830" y="535">send() Payload</text>
+    <text class="code" x="830" y="565">{ query, session_id }</text>
+  </g>
+
+  <!-- Live Pipeline -->
+  <g filter="url(#shadow)">
+    <rect x="1159" y="180" width="348" height="430" rx="24" class="card"/>
+    <rect x="1159" y="180" width="348" height="8" rx="24" fill="url(#stripE)"/>
+    <text class="h" x="1189" y="230">⚙️ Live Pipeline</text>
+    <rect x="1183" y="250" width="300" height="230" rx="16" class="inner"/>
+    <text class="t" x="1203" y="285">🚦 Route → Retrieve → Rerank → Synth</text>
+    <text class="t" x="1203" y="318">⏱️ Adaptive timing (not hardcoded)</text>
+    <text class="t" x="1203" y="351">👁️ First token hides pipeline UI</text>
+    <text class="t" x="1203" y="384">➕ Enrich: real counts + metadata</text>
+    <text class="t" x="1203" y="417">✨ 3 agent pills glow from trace data</text>
+    <text class="small" x="1203" y="460">Fallback to /query if stream fails</text>
+    <rect x="1183" y="500" width="300" height="85" rx="16" class="chip"/>
+    <text class="route" x="1203" y="535">Streaming Engine (SSE)</text>
+    <text class="code" x="1203" y="565">POST /api/chat/stream</text>
+  </g>
+
+  <!-- Answer & Output -->
+  <g filter="url(#shadow)">
+    <rect x="1532" y="180" width="348" height="430" rx="24" class="card"/>
+    <rect x="1532" y="180" width="348" height="8" rx="24" fill="url(#stripC)"/>
+    <text class="h" x="1562" y="230">🎯 Answer &amp; Output</text>
+    <rect x="1556" y="250" width="300" height="230" rx="16" class="inner"/>
+    <text class="t" x="1576" y="285">📦 Confidence bar (composite score)</text>
+    <text class="t" x="1576" y="318">🔗 Citations: top 5 + snippets</text>
+    <text class="t" x="1576" y="351">🔄 Follow-ups → click to <tspan class="code">ask()</tspan></text>
+    <text class="t" x="1576" y="384">🔊 TTS → <tspan class="route">POST /api/voice/synthesize</tspan></text>
+    <text class="t" x="1576" y="417">📥 Export: JSON / MD / TXT</text>
+    <text class="small" x="1576" y="460">Auto-play audio if voice enabled</text>
+    <rect x="1556" y="500" width="300" height="85" rx="16" class="chip"/>
+    <text class="route" x="1576" y="535">Server-side PDF Export</text>
+    <text class="code" x="1576" y="565">POST /api/export/pdf</text>
+  </g>
+
+  <!-- Bottom: Always-on UX -->
+  <g filter="url(#shadow)">
+    <rect x="40" y="650" width="1840" height="390" rx="24" class="card"/>
+    <rect x="40" y="650" width="1840" height="8" rx="24" fill="url(#stripB)"/>
+    <text class="h" x="80" y="705">🌐 Always-on UX Systems</text>
+
+    <rect x="80" y="730" width="430" height="270" rx="16" class="inner"/>
+    <text class="h" x="104" y="775">⌨️ Overlays</text>
+    <text class="t" x="104" y="810">⌘K Command palette (actions)</text>
+    <text class="t" x="104" y="843">⌘F Search messages (jump to match)</text>
+    <text class="t" x="104" y="876">⌘E Export overlay popup</text>
+    <text class="t" x="104" y="909">⌘T Cycle themes (void/midnight/aurora)</text>
+    <text class="t" x="104" y="942">Esc immediately closes any overlay</text>
+    <text class="small" x="104" y="980">Swipe sidebar + backdrop click for mobile</text>
+
+    <rect x="540" y="730" width="430" height="270" rx="16" class="inner"/>
+    <text class="h" x="564" y="775">🔔 Feedback</text>
+    <text class="t" x="564" y="810">Toasts (success/error/info) + confetti</text>
+    <text class="t" x="564" y="843">Copy buttons for message + code blocks</text>
+    <text class="t" x="564" y="876">Floating scroll-to-bottom FAB + unread dot</text>
+    <text class="t" x="564" y="909">Processing modal blocks UI for URL ingestion</text>
+    <text class="t" x="564" y="942">Boot screen with animated logo on load</text>
+
+    <rect x="1000" y="730" width="430" height="270" rx="16" class="inner"/>
+    <text class="h" x="1024" y="775">💓 Health Monitoring</text>
+    <text class="t" x="1024" y="810"><tspan class="route">GET /health</tspan> every 15s → ping ms</text>
+    <text class="t" x="1024" y="843">Connectivity bars: good / mid / bad</text>
+    <text class="t" x="1024" y="876">Server IP + active sessions shown</text>
+    <text class="t" x="1024" y="909">Latency metric in right panel widget</text>
+
+    <rect x="1460" y="730" width="380" height="270" rx="16" class="inner"/>
+    <text class="h" x="1484" y="775">🖥️ Right Panel</text>
+    <text class="t" x="1484" y="810">3 agent cards pulse "Active" from trace</text>
+    <text class="t" x="1484" y="843">Voice controls (toggle, voice, speed)</text>
+    <text class="t" x="1484" y="876">Session widget: sid / sources / msgs</text>
+    <text class="t" x="1484" y="909">Quick actions: new / refresh / reset</text>
+    <text class="t" x="1484" y="942">Synced with sidebar voice settings</text>
+  </g>
+</svg>

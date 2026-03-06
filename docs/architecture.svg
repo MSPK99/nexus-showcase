@@ -1,0 +1,223 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1020" viewBox="0 0 1600 1020">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#fbfbff"/>
+      <stop offset="55%" stop-color="#f4f7ff"/>
+      <stop offset="100%" stop-color="#ecfeff"/>
+    </linearGradient>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="10" stdDeviation="12" flood-color="#0f172a" flood-opacity="0.10"/>
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0f172a" flood-opacity="0.07"/>
+    </filter>
+    <filter id="shadowSm" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#0f172a" flood-opacity="0.09"/>
+    </filter>
+    <marker id="arrow" markerWidth="9" markerHeight="9" refX="7.5" refY="4.5" orient="auto">
+      <path d="M0,0 L9,4.5 L0,9 Z" fill="#475569"/>
+    </marker>
+    <linearGradient id="band1" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#e0f2fe"/><stop offset="100%" stop-color="#eff6ff"/>
+    </linearGradient>
+    <linearGradient id="band2" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#dcfce7"/><stop offset="100%" stop-color="#f0fdf4"/>
+    </linearGradient>
+    <linearGradient id="band3" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#ffedd5"/><stop offset="100%" stop-color="#fff7ed"/>
+    </linearGradient>
+    <linearGradient id="band4" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#ede9fe"/><stop offset="100%" stop-color="#f5f3ff"/>
+    </linearGradient>
+    <linearGradient id="mGreen" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#c7f9d4"/><stop offset="100%" stop-color="#eafff1"/>
+    </linearGradient>
+    <linearGradient id="mBlue" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#cfe8ff"/><stop offset="100%" stop-color="#edf6ff"/>
+    </linearGradient>
+    <linearGradient id="mPurple" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#e9d5ff"/><stop offset="100%" stop-color="#f6edff"/>
+    </linearGradient>
+    <linearGradient id="mRose" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#ffe4e6"/><stop offset="100%" stop-color="#fff1f2"/>
+    </linearGradient>
+    <linearGradient id="mAmber" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#fef3c7"/><stop offset="100%" stop-color="#fffbeb"/>
+    </linearGradient>
+    <style>
+      .title { font: 900 30px ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial; fill:#0f172a; }
+      .sub { font: 500 15px ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial; fill:#334155; }
+      .layer { font: 800 14px ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial; fill:#0f172a; }
+      .hint { font: 12px ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial; fill:#64748b; }
+      .mh { font: 900 17px ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial; fill:#0f172a; }
+      .mt { font: 13px ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial; fill:#334155; }
+      .tiny { font: 12px ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial; fill:#475569; }
+      .pill { fill:#ffffff; stroke:#0f172a; stroke-opacity:.14; stroke-width:1.4; }
+      .card { fill:#ffffff; stroke:#0f172a; stroke-opacity:.14; stroke-width:1.6; }
+      .mod { stroke:#0f172a; stroke-opacity:.16; stroke-width:1.6; }
+      .line { stroke:#475569; stroke-opacity:.75; stroke-width:1.8; fill:none; }
+      .dash { stroke-dasharray:7 7; }
+    </style>
+  </defs>
+  <rect x="0" y="0" width="1600" height="1020" fill="url(#bg)"/>
+
+  <!-- Title -->
+  <text class="title" x="60" y="70">NEXUS — System Architecture</text>
+  <text class="sub" x="60" y="98">Layered view: Input → Query Processing → Agent Pipeline → Tools → Storage</text>
+
+  <!-- Layer bands -->
+  <rect x="40" y="130" width="1520" height="130" rx="24" fill="url(#band1)" opacity="0.95"/>
+  <rect x="40" y="275" width="1520" height="120" rx="24" fill="url(#mAmber)" opacity="0.95"/>
+  <rect x="40" y="410" width="1520" height="270" rx="24" fill="url(#band2)" opacity="0.95"/>
+  <rect x="40" y="695" width="1520" height="130" rx="24" fill="url(#band3)" opacity="0.95"/>
+  <rect x="40" y="840" width="1520" height="140" rx="24" fill="url(#band4)" opacity="0.95"/>
+
+  <!-- Layer labels -->
+  <text class="layer" x="60" y="158">LAYER 1 — INPUT / OUTPUT</text>
+  <text class="hint" x="60" y="178">Text or voice query • any of 25+ languages • streaming response with citations</text>
+
+  <text class="layer" x="60" y="303">LAYER 2 — QUERY PROCESSING</text>
+  <text class="hint" x="60" y="323">Language detection → translation → multi-turn resolution → intent analysis → routing decision</text>
+
+  <text class="layer" x="60" y="438">LAYER 3 — AGENT PIPELINE (LangGraph)</text>
+  <text class="hint" x="60" y="458">Conditional routing: retrieval-only · web-only · both · direct LLM</text>
+
+  <text class="layer" x="60" y="723">LAYER 4 — TOOLS &amp; SERVICES</text>
+  <text class="hint" x="60" y="743">External APIs and processing engines used by the agents</text>
+
+  <text class="layer" x="60" y="868">LAYER 5 — STORAGE &amp; MEMORY</text>
+  <text class="hint" x="60" y="888">Persistent vector store, conversation sessions, generated assets</text>
+
+  <!-- Layer 1: Input / Output -->
+  <g filter="url(#shadow)">
+    <rect x="160" y="192" width="340" height="52" rx="16" class="card"/>
+    <text class="mh" x="195" y="224">💬 User Query</text>
+    <text class="tiny" x="310" y="224">text / voice / any language</text>
+    <rect x="1100" y="192" width="360" height="52" rx="16" class="card"/>
+    <text class="mh" x="1135" y="224">📄 Streamed Response</text>
+    <text class="tiny" x="1310" y="224">SSE + citations + audio</text>
+  </g>
+  <path d="M500 218 C700 218, 900 218, 1100 218" class="line" marker-end="url(#arrow)"/>
+  <text class="tiny" x="760" y="210" text-anchor="middle">SSE token streaming</text>
+
+  <!-- Layer 2: Query Processing -->
+  <g filter="url(#shadow)">
+    <rect x="80" y="340" width="220" height="48" rx="14" class="pill" filter="url(#shadowSm)"/>
+    <text class="tiny" x="190" y="370" text-anchor="middle">🌍 Language Detection</text>
+    <rect x="320" y="340" width="200" height="48" rx="14" class="pill" filter="url(#shadowSm)"/>
+    <text class="tiny" x="420" y="370" text-anchor="middle">🔄 Translation (→ EN)</text>
+    <rect x="540" y="340" width="240" height="48" rx="14" class="pill" filter="url(#shadowSm)"/>
+    <text class="tiny" x="660" y="370" text-anchor="middle">🔗 Multi-turn Resolution</text>
+    <rect x="800" y="340" width="230" height="48" rx="14" class="pill" filter="url(#shadowSm)"/>
+    <text class="tiny" x="915" y="370" text-anchor="middle">🧠 Query Analysis (intent)</text>
+    <rect x="1050" y="340" width="240" height="48" rx="14" class="pill" filter="url(#shadowSm)"/>
+    <text class="tiny" x="1170" y="370" text-anchor="middle">⚡ Routing Decision</text>
+    <rect x="1310" y="340" width="200" height="48" rx="14" class="pill" filter="url(#shadowSm)"/>
+    <text class="tiny" x="1410" y="370" text-anchor="middle">🔄 Translation (→ user)</text>
+  </g>
+  <path d="M300 364 L320 364" class="line" marker-end="url(#arrow)"/>
+  <path d="M520 364 L540 364" class="line" marker-end="url(#arrow)"/>
+  <path d="M780 364 L800 364" class="line" marker-end="url(#arrow)"/>
+  <path d="M1030 364 L1050 364" class="line" marker-end="url(#arrow)"/>
+
+  <!-- Layer 3: Agents -->
+  <g filter="url(#shadow)">
+    <!-- Retrieval Agent -->
+    <rect x="80" y="480" width="480" height="175" rx="22" fill="url(#mBlue)" class="mod"/>
+    <text class="mh" x="115" y="518">📚 Retrieval Agent</text>
+    <text class="mt" x="115" y="540">Session-scoped hybrid search + reranking pipeline</text>
+    <rect x="110" y="558" width="120" height="44" rx="14" class="pill" filter="url(#shadowSm)"/>
+    <text class="tiny" x="170" y="584" text-anchor="middle">Hybrid Search</text>
+    <rect x="240" y="558" width="100" height="44" rx="14" class="pill" filter="url(#shadowSm)"/>
+    <text class="tiny" x="290" y="584" text-anchor="middle">Reranker</text>
+    <rect x="350" y="558" width="100" height="44" rx="14" class="pill" filter="url(#shadowSm)"/>
+    <text class="tiny" x="400" y="584" text-anchor="middle">Compressor</text>
+    <rect x="110" y="610" width="190" height="34" rx="10" class="pill" filter="url(#shadowSm)"/>
+    <text class="tiny" x="205" y="632" text-anchor="middle">Parent-child chunk dedup</text>
+    <rect x="310" y="610" width="240" height="34" rx="10" class="pill" filter="url(#shadowSm)"/>
+    <text class="tiny" x="430" y="632" text-anchor="middle">HyDE + query expansion (parallel)</text>
+
+    <!-- Web Search Agent -->
+    <rect x="580" y="480" width="380" height="175" rx="22" fill="url(#mGreen)" class="mod"/>
+    <text class="mh" x="615" y="518">🌐 Web Search Agent</text>
+    <text class="mt" x="615" y="540">Multi-provider with caching &amp; dedup</text>
+    <rect x="610" y="558" width="140" height="44" rx="14" class="pill" filter="url(#shadowSm)"/>
+    <text class="tiny" x="680" y="584" text-anchor="middle">Tavily (primary)</text>
+    <rect x="760" y="558" width="180" height="44" rx="14" class="pill" filter="url(#shadowSm)"/>
+    <text class="tiny" x="850" y="584" text-anchor="middle">DuckDuckGo (fallback)</text>
+    <rect x="610" y="610" width="130" height="34" rx="10" class="pill" filter="url(#shadowSm)"/>
+    <text class="tiny" x="675" y="632" text-anchor="middle">Query optimizer</text>
+    <rect x="750" y="610" width="120" height="34" rx="10" class="pill" filter="url(#shadowSm)"/>
+    <text class="tiny" x="810" y="632" text-anchor="middle">Result cache</text>
+
+    <!-- Synthesis Agent -->
+    <rect x="980" y="480" width="480" height="175" rx="22" fill="url(#mPurple)" class="mod"/>
+    <text class="mh" x="1015" y="518">✨ Synthesis Agent</text>
+    <text class="mt" x="1015" y="540">LLM reasoning with source citation &amp; grounding</text>
+    <rect x="1010" y="558" width="180" height="44" rx="14" class="pill" filter="url(#shadowSm)"/>
+    <text class="tiny" x="1100" y="584" text-anchor="middle">Context builder</text>
+    <rect x="1200" y="558" width="120" height="44" rx="14" class="pill" filter="url(#shadowSm)"/>
+    <text class="tiny" x="1260" y="584" text-anchor="middle">LLM call</text>
+    <rect x="1330" y="558" width="110" height="44" rx="14" class="pill" filter="url(#shadowSm)"/>
+    <text class="tiny" x="1385" y="584" text-anchor="middle">Citations</text>
+    <rect x="1010" y="610" width="170" height="34" rx="10" class="pill" filter="url(#shadowSm)"/>
+    <text class="tiny" x="1095" y="632" text-anchor="middle">Confidence scoring</text>
+    <rect x="1190" y="610" width="160" height="34" rx="10" class="pill" filter="url(#shadowSm)"/>
+    <text class="tiny" x="1270" y="632" text-anchor="middle">Follow-up suggest</text>
+  </g>
+
+  <!-- Arrows between agents -->
+  <path d="M560 568 C570 568, 575 568, 580 568" class="line" marker-end="url(#arrow)"/>
+  <path d="M960 568 C970 568, 975 568, 980 568" class="line" marker-end="url(#arrow)"/>
+
+  <!-- Voice + Multilingual strip -->
+  <g filter="url(#shadowSm)">
+    <rect x="80" y="662" width="1380" height="40" rx="14" fill="url(#mRose)" class="mod"/>
+    <text class="mh" x="110" y="688">🎙️ Voice + 🌍 Multilingual</text>
+    <text class="mt" x="410" y="688">Groq Whisper STT (input) · Edge TTS 300+ voices (output) · Google Translate (25+ languages)</text>
+  </g>
+
+  <!-- Layer 4: Tools -->
+  <g filter="url(#shadow)">
+    <rect x="80" y="756" width="1380" height="68" rx="20" class="card"/>
+    <rect x="105" y="774" width="155" height="34" rx="999" class="pill" filter="url(#shadowSm)"/>
+    <text class="tiny" x="183" y="796" text-anchor="middle">🧩 ChromaDB</text>
+    <rect x="275" y="774" width="145" height="34" rx="999" class="pill" filter="url(#shadowSm)"/>
+    <text class="tiny" x="348" y="796" text-anchor="middle">🛰️ Tavily API</text>
+    <rect x="435" y="774" width="265" height="34" rx="999" class="pill" filter="url(#shadowSm)"/>
+    <text class="tiny" x="568" y="796" text-anchor="middle">⚡ Groq (DeepSeek/Llama/Mixtral)</text>
+    <rect x="715" y="774" width="150" height="34" rx="999" class="pill" filter="url(#shadowSm)"/>
+    <text class="tiny" x="790" y="796" text-anchor="middle">🎧 Groq Whisper</text>
+    <rect x="880" y="774" width="145" height="34" rx="999" class="pill" filter="url(#shadowSm)"/>
+    <text class="tiny" x="953" y="796" text-anchor="middle">🔊 Edge TTS</text>
+    <rect x="1040" y="774" width="175" height="34" rx="999" class="pill" filter="url(#shadowSm)"/>
+    <text class="tiny" x="1128" y="796" text-anchor="middle">🌍 Google Translate</text>
+    <rect x="1230" y="774" width="105" height="34" rx="999" class="pill" filter="url(#shadowSm)"/>
+    <text class="tiny" x="1283" y="796" text-anchor="middle">📄 PDF export</text>
+    <rect x="1350" y="774" width="100" height="34" rx="999" class="pill" filter="url(#shadowSm)"/>
+    <text class="tiny" x="1400" y="796" text-anchor="middle">🦆 DDG</text>
+  </g>
+  <path d="M770 702 C770 730, 770 740, 770 756" class="line dash" marker-end="url(#arrow)"/>
+  <text class="tiny" x="795" y="738">tool calls</text>
+
+  <!-- Layer 5: Storage -->
+  <g filter="url(#shadow)">
+    <rect x="80" y="905" width="1380" height="78" rx="22" class="card"/>
+    <rect x="110" y="922" width="270" height="44" rx="16" fill="url(#mBlue)" class="mod"/>
+    <text class="tiny" x="130" y="950">📚 Vector Store (ChromaDB, session-scoped)</text>
+    <rect x="400" y="922" width="220" height="44" rx="16" fill="url(#mGreen)" class="mod"/>
+    <text class="tiny" x="420" y="950">🕘 Conversation Sessions (JSON)</text>
+    <rect x="640" y="922" width="340" height="44" rx="16" fill="url(#mAmber)" class="mod"/>
+    <text class="tiny" x="660" y="950">🔀 4 Chunking Strategies: semantic · recursive · parent-child</text>
+    <rect x="1000" y="922" width="200" height="44" rx="16" fill="url(#mRose)" class="mod"/>
+    <text class="tiny" x="1020" y="950">📦 Embeddings</text>
+    <rect x="1220" y="922" width="230" height="44" rx="16" fill="url(#mPurple)" class="mod"/>
+    <text class="tiny" x="1240" y="950">🧾 Tool Traces &amp; Logs</text>
+  </g>
+  <path d="M770 824 C770 860, 770 880, 770 905" class="line dash" marker-end="url(#arrow)"/>
+  <text class="tiny" x="795" y="875">persist</text>
+
+  <!-- Legend -->
+  <g filter="url(#shadowSm)">
+    <rect x="60" y="975" width="520" height="30" rx="12" fill="#ffffff" class="card"/>
+    <text class="tiny" x="80" y="995">Legend: solid arrows = data flow · dashed arrows = tool calls / persistence</text>
+  </g>
+</svg>

@@ -1,0 +1,184 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1700" height="1200" viewBox="0 0 1700 1200">
+  <defs>
+    <linearGradient id="bp" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#071429"/><stop offset="55%" stop-color="#061225"/><stop offset="100%" stop-color="#071429"/>
+    </linearGradient>
+    <pattern id="gridSmall" width="22" height="22" patternUnits="userSpaceOnUse">
+      <path d="M22 0H0V22" fill="none" stroke="#2a7ab0" stroke-opacity="0.22" stroke-width="1"/>
+    </pattern>
+    <pattern id="gridLarge" width="110" height="110" patternUnits="userSpaceOnUse">
+      <path d="M110 0H0V110" fill="none" stroke="#6ee7ff" stroke-opacity="0.16" stroke-width="1.5"/>
+    </pattern>
+    <marker id="arrow" markerWidth="11" markerHeight="11" refX="9" refY="5.5" orient="auto">
+      <path d="M0,0 L11,5.5 L0,11 Z" fill="#c7fbff"/>
+    </marker>
+    <filter id="glow" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="10" stdDeviation="12" flood-color="#6ee7ff" flood-opacity="0.09"/>
+      <feDropShadow dx="0" dy="3" stdDeviation="5" flood-color="#000" flood-opacity="0.35"/>
+    </filter>
+    <style>
+      .title { font: 900 36px ui-sans-serif, system-ui, sans-serif; fill:#eaffff; }
+      .sub { font: 650 17px ui-sans-serif, system-ui, sans-serif; fill:#c7fbff; opacity:0.95; }
+      .lane { font: 950 17px ui-sans-serif, system-ui, sans-serif; fill:#eaffff; letter-spacing:1px; }
+      .laneHint { font: 15px ui-sans-serif, system-ui, sans-serif; fill:#c7fbff; opacity:0.90; }
+      .h { font: 950 19px ui-sans-serif, system-ui, sans-serif; fill:#eaffff; }
+      .t { font: 16px ui-sans-serif, system-ui, sans-serif; fill:#c7fbff; opacity:0.95; }
+      .mono { font: 14.5px ui-monospace, SFMono-Regular, Menlo, monospace; fill:#eaffff; opacity:0.98; }
+      .frame { fill: rgba(7,20,41,0.55); stroke:#6ee7ff; stroke-opacity:0.52; stroke-width:2.0; }
+      .box { fill: rgba(7,20,41,0.38); stroke:#c7fbff; stroke-opacity:0.58; stroke-width:1.8; }
+      .pill { fill: rgba(7,20,41,0.28); stroke:#c7fbff; stroke-opacity:0.45; stroke-width:1.5; }
+      .tag { font: 900 13px ui-monospace, SFMono-Regular, Menlo, monospace; fill:#071429; }
+      .tagBg { fill:#c7fbff; opacity:0.96; }
+      .tag2 { font: 800 13px ui-sans-serif, system-ui, sans-serif; fill:#071429; }
+      .line { stroke:#c7fbff; stroke-opacity:0.70; stroke-width:2.4; fill:none; }
+      .dash { stroke-dasharray:12 9; }
+      .thin { stroke:#c7fbff; stroke-opacity:0.45; stroke-width:1.8; fill:none; }
+    </style>
+  </defs>
+  <rect x="0" y="0" width="1700" height="1200" fill="url(#bp)"/>
+  <rect x="0" y="0" width="1700" height="1200" fill="url(#gridSmall)"/>
+  <rect x="0" y="0" width="1700" height="1200" fill="url(#gridLarge)"/>
+
+  <!-- Header -->
+  <g filter="url(#glow)">
+    <rect x="45" y="40" width="1610" height="130" rx="18" class="frame"/>
+    <text class="title" x="80" y="92">NEXUS Blueprint — Ingestion → RAG Index → Sources &amp; Citations</text>
+    <text class="sub" x="80" y="130">How files/URLs become chunks in ChromaDB, then appear as Sources and Citations inside chat answers.</text>
+  </g>
+
+  <!-- Main frame -->
+  <g filter="url(#glow)">
+    <rect x="45" y="195" width="1610" height="980" rx="18" class="frame"/>
+    <text class="lane" x="80" y="238">LANE A — FRONTEND (UPLOAD)</text>
+    <text class="laneHint" x="80" y="260">User adds knowledge to the active session</text>
+    <text class="lane" x="620" y="238">LANE B — BACKEND INDEXING PIPELINE</text>
+    <text class="laneHint" x="620" y="260">Parse → Chunk (4 strategies) → Embed → Store</text>
+    <text class="lane" x="1170" y="238">LANE C — UI OUTPUT</text>
+    <text class="laneHint" x="1170" y="260">Sources list + citations inside answers</text>
+    <path d="M580 215 V1155" class="thin"/>
+    <path d="M1130 215 V1155" class="thin"/>
+  </g>
+
+  <!-- LANE A -->
+  <g filter="url(#glow)">
+    <rect x="80" y="290" width="470" height="260" rx="16" class="box"/>
+    <text class="h" x="110" y="330">A1) File Upload (Dropzone)</text>
+    <text class="t" x="110" y="358">Drag &amp; drop or tap to choose (PDF / DOCX / TXT)</text>
+    <text class="t" x="110" y="382">UI shows progress, then success toast + confetti.</text>
+    <rect x="110" y="405" width="410" height="68" rx="14" class="pill"/>
+    <rect x="122" y="420" width="80" height="30" rx="10" class="tagBg"/>
+    <text class="tag" x="162" y="441" text-anchor="middle">POST</text>
+    <text class="mono" x="215" y="440">/ingest/file</text>
+    <text class="t" x="215" y="462">FormData: file + session_id</text>
+    <rect x="110" y="486" width="410" height="48" rx="14" class="pill"/>
+    <text class="t" x="130" y="516">Then: loadSrcs() + loadChatHistory()</text>
+
+    <rect x="80" y="570" width="470" height="250" rx="16" class="box"/>
+    <text class="h" x="110" y="610">A2) URL / YouTube Ingestion</text>
+    <text class="t" x="110" y="638">Enter a URL (+ optional name) → "Fetching URL..."</text>
+    <rect x="110" y="660" width="410" height="68" rx="14" class="pill"/>
+    <rect x="122" y="675" width="80" height="30" rx="10" class="tagBg"/>
+    <text class="tag" x="162" y="696" text-anchor="middle">POST</text>
+    <text class="mono" x="215" y="695">/ingest/url</text>
+    <text class="t" x="215" y="717">JSON: { url, session_id, name? }</text>
+    <rect x="110" y="742" width="410" height="60" rx="14" class="pill"/>
+    <text class="t" x="130" y="770">YouTube uses same endpoint (ingests transcript)</text>
+
+    <rect x="80" y="840" width="470" height="130" rx="16" class="box"/>
+    <text class="h" x="110" y="880">A3) Session binding</text>
+    <text class="t" x="110" y="908">All ingest calls include session_id for scoping.</text>
+    <text class="mono" x="110" y="945">sessionStorage.setItem('nexus_sid', S.sid)</text>
+  </g>
+
+  <!-- LANE B -->
+  <g filter="url(#glow)">
+    <rect x="620" y="290" width="480" height="880" rx="16" class="box"/>
+    <text class="h" x="650" y="330">B) Backend indexing pipeline</text>
+    <text class="t" x="650" y="358">Transforms content into searchable chunks + vectors</text>
+
+    <rect x="650" y="390" width="420" height="110" rx="16" class="pill"/>
+    <rect x="665" y="408" width="80" height="30" rx="10" class="tagBg"/>
+    <text class="tag" x="705" y="429" text-anchor="middle">STEP 1</text>
+    <text class="h" x="760" y="432">Parse / Extract text</text>
+    <text class="t" x="760" y="458">5 parsers: PDF · DOCX · TXT · URL · YouTube</text>
+    <text class="t" x="760" y="480">Each implements base_parser.py interface</text>
+    <path d="M860 505 V535" class="line" marker-end="url(#arrow)"/>
+
+    <rect x="650" y="550" width="420" height="150" rx="16" class="pill"/>
+    <rect x="665" y="568" width="80" height="30" rx="10" class="tagBg"/>
+    <text class="tag" x="705" y="589" text-anchor="middle">STEP 2</text>
+    <text class="h" x="760" y="592">Smart Chunking (4 strategies)</text>
+    <text class="t" x="760" y="618">● Semantic — split by meaning boundaries</text>
+    <text class="t" x="760" y="640">● Recursive — hierarchical text splitting</text>
+    <text class="t" x="760" y="662">● Parent-child — preserves chunk hierarchy</text>
+    <text class="t" x="760" y="684">● Code-aware — respects function boundaries</text>
+    <path d="M860 705 V735" class="line" marker-end="url(#arrow)"/>
+
+    <rect x="650" y="750" width="420" height="100" rx="16" class="pill"/>
+    <rect x="665" y="768" width="80" height="30" rx="10" class="tagBg"/>
+    <text class="tag" x="705" y="789" text-anchor="middle">STEP 3</text>
+    <text class="h" x="760" y="792">Embed</text>
+    <text class="t" x="760" y="818">Sentence-transformer vectors for each chunk</text>
+    <text class="t" x="760" y="840">Enables semantic similarity search</text>
+    <path d="M860 855 V885" class="line" marker-end="url(#arrow)"/>
+
+    <rect x="650" y="900" width="420" height="120" rx="16" class="pill"/>
+    <rect x="665" y="918" width="80" height="30" rx="10" class="tagBg"/>
+    <text class="tag" x="705" y="939" text-anchor="middle">STEP 4</text>
+    <text class="h" x="760" y="942">Store in ChromaDB + register source</text>
+    <text class="t" x="760" y="968">Write vectors + metadata (session-scoped)</text>
+    <text class="t" x="760" y="990">Register source for /sources list</text>
+
+    <rect x="790" y="1035" width="250" height="38" rx="12" class="tagBg"/>
+    <text class="tag2" x="915" y="1060" text-anchor="middle">ChromaDB (session-scoped vectors + metadata)</text>
+  </g>
+
+  <!-- LANE C -->
+  <g filter="url(#glow)">
+    <rect x="1170" y="290" width="470" height="370" rx="16" class="box"/>
+    <text class="h" x="1200" y="330">C1) Sources List</text>
+    <text class="t" x="1200" y="358">Shows indexed content for this session.</text>
+    <rect x="1200" y="380" width="410" height="68" rx="14" class="pill"/>
+    <rect x="1212" y="396" width="80" height="30" rx="10" class="tagBg"/>
+    <text class="tag" x="1252" y="417" text-anchor="middle">GET</text>
+    <text class="mono" x="1305" y="416">/sources?session_id=...</text>
+    <text class="t" x="1305" y="438">Render cards + type chart</text>
+    <rect x="1200" y="462" width="410" height="68" rx="14" class="pill"/>
+    <rect x="1212" y="478" width="80" height="30" rx="10" class="tagBg"/>
+    <text class="tag" x="1252" y="499" text-anchor="middle">DELETE</text>
+    <text class="mono" x="1305" y="498">/sources/{id}?session_id=...</text>
+    <text class="t" x="1305" y="520">Toast: "Deleted X chunks" → refresh</text>
+    <rect x="1200" y="544" width="410" height="48" rx="14" class="pill"/>
+    <text class="t" x="1220" y="574">Empty state: "Upload a file or add a URL."</text>
+    <rect x="1200" y="606" width="410" height="38" rx="14" class="pill"/>
+    <text class="t" x="1220" y="632">Source type chart: PDF / Web / Doc / Text</text>
+
+    <rect x="1170" y="680" width="470" height="490" rx="16" class="box"/>
+    <text class="h" x="1200" y="720">C2) Citations inside Chat Answers</text>
+    <text class="t" x="1200" y="748">On stream "done", UI renders metadata panels.</text>
+    <rect x="1200" y="770" width="410" height="75" rx="14" class="pill"/>
+    <text class="t" x="1220" y="798">Metadata includes:</text>
+    <text class="mono" x="1220" y="826">confidence · citations[] · routing_trace · follow_ups[]</text>
+    <rect x="1200" y="860" width="410" height="180" rx="14" class="pill"/>
+    <text class="t" x="1220" y="890">Each citation shows:</text>
+    <text class="t" x="1220" y="916">● source_name (+ language badge)</text>
+    <text class="t" x="1220" y="940">● page / section (or URL)</text>
+    <text class="t" x="1220" y="964">● relevance score (reranker output)</text>
+    <text class="t" x="1220" y="988">● chunk_text preview (200 chars)</text>
+    <text class="t" x="1220" y="1012">● top 5 displayed, click to expand</text>
+    <rect x="1200" y="1055" width="410" height="95" rx="14" class="pill"/>
+    <text class="t" x="1220" y="1085">Confidence bar (composite score):</text>
+    <text class="t" x="1220" y="1110">● 30% retrieval quality + 25% depth</text>
+    <text class="t" x="1220" y="1135">● 25% grounding + 20% coverage</text>
+  </g>
+
+  <!-- Cross-lane arrows -->
+  <path d="M550 440 C585 440, 605 440, 620 450" class="line" marker-end="url(#arrow)"/>
+  <text class="laneHint" x="590" y="425" text-anchor="middle">ingest</text>
+  <path d="M550 700 C585 700, 605 700, 620 710" class="line" marker-end="url(#arrow)"/>
+  <text class="laneHint" x="590" y="685" text-anchor="middle">ingest</text>
+  <path d="M1100 990 C1120 990, 1140 500, 1170 440" class="line dash" marker-end="url(#arrow)"/>
+  <text class="laneHint" x="1135" y="490" text-anchor="middle">register</text>
+  <path d="M1100 970 C1125 970, 1145 870, 1170 830" class="line dash" marker-end="url(#arrow)"/>
+  <text class="laneHint" x="1138" y="900" text-anchor="middle">retrieval → citations</text>
+</svg>

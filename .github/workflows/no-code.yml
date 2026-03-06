@@ -1,0 +1,57 @@
+name: Block accidental code commits
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  no-code:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v4
+
+      - name: Fail if code-like files exist
+        run: |
+          set -e
+
+          forbidden=$(find . -type f \( \
+            -name "*.py" -o \
+            -name "*.js" -o \
+            -name "*.ts" -o \
+            -name "*.tsx" -o \
+            -name "*.jsx" -o \
+            -name "*.java" -o \
+            -name "*.go" -o \
+            -name "*.rs" -o \
+            -name "*.cs" -o \
+            -name "*.cpp" -o \
+            -name "*.c" -o \
+            -name "*.php" -o \
+            -name "*.rb" -o \
+            -name "*.swift" -o \
+            -name "*.kt" -o \
+            -name "*.sql" -o \
+            -name "requirements.txt" -o \
+            -name "package.json" -o \
+            -name "package-lock.json" -o \
+            -name "yarn.lock" -o \
+            -name "pnpm-lock.yaml" -o \
+            -name "poetry.lock" -o \
+            -name "Pipfile" -o \
+            -name "uv.lock" -o \
+            -name ".env" -o \
+            -name ".env.*" -o \
+            -name "Dockerfile" -o \
+            -name "docker-compose.yml" -o \
+            -name "docker-compose.yaml" \
+          \) \
+          -not -path "./.github/*")
+
+          if [ -n "$forbidden" ]; then
+            echo "❌ Forbidden files found in public showcase repo:"
+            echo "$forbidden"
+            exit 1
+          fi
+
+          echo "✅ No forbidden files detected."

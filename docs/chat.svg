@@ -1,0 +1,197 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1700" height="1100" viewBox="0 0 1700 1100">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#06060b"/><stop offset="55%" stop-color="#0c0c14"/><stop offset="100%" stop-color="#06060b"/>
+    </linearGradient>
+    <radialGradient id="orbA" cx="20%" cy="15%" r="60%">
+      <stop offset="0%" stop-color="#8b5cf6" stop-opacity="0.18"/><stop offset="100%" stop-color="#8b5cf6" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="orbB" cx="85%" cy="85%" r="65%">
+      <stop offset="0%" stop-color="#06d6a0" stop-opacity="0.14"/><stop offset="100%" stop-color="#06d6a0" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="shadow" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="14" stdDeviation="14" flood-color="#000" flood-opacity="0.45"/>
+    </filter>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8.2" refY="5" orient="auto">
+      <path d="M0,0 L10,5 L0,10 Z" fill="#c7c7da"/>
+    </marker>
+    <linearGradient id="hdr" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#8b5cf6"/><stop offset="100%" stop-color="#06d6a0"/>
+    </linearGradient>
+    <style>
+      .title { font: 900 34px ui-sans-serif, system-ui, sans-serif; fill:#f0f0f5; }
+      .sub { font: 600 16px ui-sans-serif, system-ui, sans-serif; fill:#b8b8cc; }
+      .bandT { font: 900 18px ui-sans-serif, system-ui, sans-serif; fill:#f0f0f5; }
+      .bandS { font: 14px ui-sans-serif, system-ui, sans-serif; fill:#e3e3f0; opacity:0.95; }
+      .h { font: 900 18px ui-sans-serif, system-ui, sans-serif; fill:#f0f0f5; }
+      .t { font: 14.5px ui-sans-serif, system-ui, sans-serif; fill:#c7c7da; }
+      .mono { font: 12.8px ui-monospace, SFMono-Regular, Menlo, monospace; fill:#c7c7da; }
+      .card { fill: rgba(12,12,20,0.72); stroke: rgba(255,255,255,0.08); stroke-width: 1.6; }
+      .pill { fill: rgba(255,255,255,0.03); stroke: rgba(255,255,255,0.10); stroke-width: 1.2; }
+      .glow { stroke: rgba(139,92,246,0.60); }
+      .line { stroke:#c7c7da; stroke-opacity:0.75; stroke-width:2.2; fill:none; }
+      .dash { stroke-dasharray:10 8; }
+      .note { font: 13.5px ui-sans-serif, system-ui, sans-serif; fill:#c7c7da; }
+    </style>
+  </defs>
+  <rect width="1700" height="1100" fill="url(#bg)"/>
+  <rect width="1700" height="1100" fill="url(#orbA)"/>
+  <rect width="1700" height="1100" fill="url(#orbB)"/>
+
+  <text class="title" x="60" y="72">NEXUS — Chat Handling (Streaming + UI State)</text>
+  <text class="sub" x="60" y="102">From "Send" → SSE token stream → metadata (citations/trace/follow-ups) → UI refresh</text>
+
+  <!-- Header band -->
+  <g filter="url(#shadow)">
+    <rect x="60" y="130" width="1580" height="100" rx="18" fill="url(#hdr)"/>
+    <text class="bandT" x="90" y="162">High-level flow</text>
+    <text class="bandS" x="290" y="158">
+      <tspan x="290" dy="0">Input Dock → send() Controller → POST /api/chat/stream → Token Render → Finalize + Metadata → Refresh</tspan>
+      <tspan x="290" dy="20">3 agent pills light from routing_trace: retriever · web search · synthesis (always active)</tspan>
+      <tspan x="290" dy="20">Pipeline visualizer stays visible until first token arrives (adaptive, not hardcoded)</tspan>
+    </text>
+  </g>
+
+  <!-- COL 1: Input Dock -->
+  <g filter="url(#shadow)">
+    <rect x="60" y="252" width="390" height="800" rx="22" class="card"/>
+    <text class="h" x="90" y="298">1) Input Dock</text>
+    <text class="t" x="90" y="324">User types or uses mic → message prepared.</text>
+
+    <rect x="90" y="352" width="330" height="120" rx="18" class="pill"/>
+    <text class="mono" x="112" y="388">textarea#chatTa</text>
+    <text class="t" x="112" y="414">Enter to send</text>
+    <text class="t" x="112" y="438">Shift+Enter = newline</text>
+
+    <rect x="90" y="490" width="155" height="80" rx="18" class="pill"/>
+    <text class="mono" x="112" y="526">🎤 #micBtn</text>
+    <text class="t" x="112" y="550">Voice input</text>
+
+    <rect x="265" y="490" width="155" height="80" rx="18" class="pill"/>
+    <text class="mono" x="287" y="526">➡️ #sendBtn</text>
+    <text class="t" x="287" y="550">Disabled if empty</text>
+
+    <rect x="90" y="588" width="330" height="172" rx="18" class="pill"/>
+    <text class="h" x="112" y="622">Pre-send checks</text>
+    <text class="t" x="112" y="648">• trim input</text>
+    <text class="t" x="112" y="672">• block if S.busy</text>
+    <text class="t" x="112" y="696">• clear input &amp; lock send</text>
+    <text class="t" x="112" y="720">• attach session_id</text>
+
+    <rect x="90" y="778" width="330" height="254" rx="18" class="pill"/>
+    <text class="h" x="112" y="812">Instant UI feedback</text>
+    <text class="t" x="112" y="838">• append user bubble immediately</text>
+    <text class="t" x="112" y="862">• show pipeline "thinking" visualizer</text>
+    <text class="t" x="112" y="886">• start window._pipeStart timer</text>
+    <text class="t" x="112" y="910">• pipeline stays until first token</text>
+    <text class="t" x="112" y="934">• auto-scroll pinned to bottom</text>
+    <text class="t" x="112" y="958">• cycling multilingual placeholder</text>
+  </g>
+
+  <!-- COL 2: Client Controller -->
+  <g filter="url(#shadow)">
+    <rect x="480" y="252" width="390" height="800" rx="22" class="card"/>
+    <text class="h" x="510" y="298">2) Client Controller: send()</text>
+    <text class="t" x="510" y="324">Manages local state + starts streaming.</text>
+
+    <rect x="510" y="352" width="330" height="290" rx="18" class="pill"/>
+    <text class="h" x="532" y="388">Local state updates</text>
+    <text class="t" x="532" y="414">1) S.busy = true, disable send</text>
+    <text class="t" x="532" y="438">2) hide welcome screen</text>
+    <text class="t" x="532" y="462">3) push user msg → S.msgs</text>
+    <text class="t" x="532" y="486">4) addMsg(user) + showTyping()</text>
+    <text class="t" x="532" y="510">5) update right panel + counters</text>
+    <text class="mono" x="532" y="546">S.msgs.push({ role:'user', content:q })</text>
+    <text class="mono" x="532" y="570">addMsg('user', q)</text>
+    <text class="mono" x="532" y="594">showTyping()</text>
+    <text class="mono" x="532" y="618">S.busy = true</text>
+
+    <rect x="510" y="660" width="330" height="175" rx="18" class="pill"/>
+    <text class="h" x="532" y="696">Start stream request</text>
+    <text class="mono" x="532" y="724">POST /api/chat/stream</text>
+    <text class="t" x="532" y="750">body: { query, session_id }</text>
+    <text class="t" x="532" y="774">fallback: POST /query if stream fails</text>
+    <text class="t" x="532" y="798">errors become assistant error bubble</text>
+
+    <rect x="510" y="855" width="330" height="175" rx="18" class="pill"/>
+    <text class="h" x="532" y="891">Pipeline visualizer (adaptive)</text>
+    <text class="t" x="532" y="917">Route → Retrieve → Rerank → Synthesize</text>
+    <text class="t" x="532" y="941">Stages advance on elapsed time</text>
+    <text class="t" x="532" y="965">Synthesize stays active until first token</text>
+    <text class="t" x="532" y="989">&gt;15s: "Still processing..." message</text>
+  </g>
+
+  <!-- COL 3: Stream Reader -->
+  <g filter="url(#shadow)">
+    <rect x="900" y="252" width="390" height="800" rx="22" class="card"/>
+    <text class="h" x="930" y="298">3) Stream Reader (SSE)</text>
+    <text class="t" x="930" y="324">Reads fetch stream → parses "data: {json}" lines.</text>
+
+    <rect x="930" y="352" width="330" height="158" rx="18" class="pill"/>
+    <text class="h" x="952" y="388">Read loop</text>
+    <text class="t" x="952" y="414">resp.body.getReader() + TextDecoder</text>
+    <text class="t" x="952" y="438">buffer → split by \n → handle each line</text>
+    <text class="mono" x="952" y="474">if (!line.startsWith('data: ')) continue;</text>
+
+    <rect x="930" y="528" width="330" height="250" rx="18" class="pill"/>
+    <text class="h" x="952" y="564">Event types</text>
+    <rect x="952" y="584" width="286" height="44" rx="14" class="pill glow"/>
+    <text class="mono" x="966" y="612">type="token" → content += word</text>
+    <rect x="952" y="636" width="286" height="44" rx="14" class="pill"/>
+    <text class="mono" x="966" y="664">type="done" → metadata snapshot</text>
+    <rect x="952" y="688" width="286" height="44" rx="14" class="pill"/>
+    <text class="mono" x="966" y="716">type="error" → show error msg</text>
+    <text class="t" x="952" y="758">Words stream at ~33/sec (30ms gap)</text>
+
+    <rect x="930" y="800" width="330" height="232" rx="18" class="pill"/>
+    <text class="h" x="952" y="836">First-token behavior</text>
+    <text class="t" x="952" y="862">• hideTyping() — stops pipeline</text>
+    <text class="t" x="952" y="886">• reveal assistant bubble</text>
+    <text class="t" x="952" y="910">• render markdown while streaming</text>
+    <text class="t" x="952" y="934">• stream cursor blinks at end</text>
+    <text class="t" x="952" y="958">• keep scroll pinned to bottom</text>
+    <text class="t" x="952" y="982">• scrollFab + unread dot if scrolled up</text>
+  </g>
+
+  <!-- COL 4: Finalize -->
+  <g filter="url(#shadow)">
+    <rect x="1320" y="252" width="360" height="800" rx="22" class="card"/>
+    <text class="h" x="1350" y="298">4) Finalize + Enrich UI</text>
+    <text class="t" x="1350" y="324">Stream → rich, cited message card.</text>
+
+    <rect x="1350" y="352" width="300" height="200" rx="18" class="pill"/>
+    <text class="h" x="1372" y="388">Finalize bubble</text>
+    <text class="t" x="1372" y="414">• remove stream cursor</text>
+    <text class="t" x="1372" y="438">• convert to static markdown</text>
+    <text class="t" x="1372" y="462">• keep copy button</text>
+    <text class="t" x="1372" y="486">• store in S.msgs (with metadata)</text>
+    <text class="t" x="1372" y="510">• unlock UI: S.busy = false</text>
+
+    <rect x="1350" y="570" width="300" height="270" rx="18" class="pill"/>
+    <text class="h" x="1372" y="606">Metadata panels</text>
+    <text class="t" x="1372" y="632">buildMetaHTML(md) renders:</text>
+    <text class="t" x="1372" y="658">• Confidence bar (composite score)</text>
+    <text class="t" x="1372" y="682">• Citations (top 5 with relevance)</text>
+    <text class="t" x="1372" y="706">• Pipeline trace (agents, timing)</text>
+    <text class="t" x="1372" y="730">• Follow-up suggestion chips</text>
+    <text class="t" x="1372" y="754">• Language badge (if non-English)</text>
+    <text class="mono" x="1372" y="790">md = { confidence, citations,</text>
+    <text class="mono" x="1372" y="814">routing_trace, follow_ups, lang }</text>
+
+    <rect x="1350" y="860" width="300" height="172" rx="18" class="pill"/>
+    <text class="h" x="1372" y="896">After-effects</text>
+    <text class="t" x="1372" y="922">• lightPills(routing_trace) → 3 pills</text>
+    <text class="t" x="1372" y="946">• updateRightPanel() + counters</text>
+    <text class="t" x="1372" y="970">• loadSrcs() + loadChatHistory()</text>
+    <text class="t" x="1372" y="994">• auto-play TTS if voice enabled</text>
+  </g>
+
+  <!-- Arrows between columns -->
+  <path d="M450 650 C465 650, 470 650, 480 650" class="line" marker-end="url(#arrow)"/>
+  <path d="M870 650 C885 650, 890 650, 900 650" class="line" marker-end="url(#arrow)"/>
+  <path d="M1290 650 C1305 650, 1310 650, 1320 650" class="line" marker-end="url(#arrow)"/>
+
+  <!-- Dashed annotations -->
+  <path d="M1065 780 C1200 820, 1280 870, 1350 930" class="line dash" marker-end="url(#arrow)"/>
+  <text class="note" x="1040" y="775">"done" event carries routing_trace + citations + follow-ups</text>
+</svg>
