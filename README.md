@@ -236,7 +236,7 @@ The full source code is maintained in a **private repository**.
 
 If you're a potential client or collaborator and would like a live demo or code walkthrough, please reach out:
 
-📧 praneethkumar.m@yahoo.com
+📧 freelancer messenger
 🔗 [GitHub](https://github.com/MSPK99)
 
 ---
